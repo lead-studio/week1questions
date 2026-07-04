@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education Speaking Cards</title>
+  <style>
+    :root{
+      --bg1:#14072f;
+      --bg2:#2b1666;
+      --bg3:#0a7aa6;
+      --card:#ffffffef;
+      --ink:#1d2244;
+      --muted:#56607a;
+      --accent:#7c3aed;
+      --accent2:#06b6d4;
+      --accent3:#f472b6;
+      --accent4:#10b981;
+      --shadow:0 20px 50px rgba(8, 10, 35, .30);
+      --radius:28px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--ink);
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(244,114,182,.50), transparent 25%),
+        radial-gradient(circle at 90% 8%, rgba(6,182,212,.45), transparent 24%),
+        radial-gradient(circle at 50% 100%, rgba(124,58,237,.55), transparent 32%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 50%, var(--bg3));
+      overflow-x:hidden;
+    }
+    .wrap{
+      width:min(1080px, 94vw);
+      margin:0 auto;
+      padding:34px 0 48px;
+    }
+    header{
+      text-align:center;
+      color:white;
+      margin-bottom:22px;
+      padding:10px 10px 0;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size:clamp(34px, 5vw, 62px);
+      text-shadow:0 12px 30px rgba(0,0,0,.32);
+    }
+    .subtitle{
+      max-width:820px;
+      margin:0 auto;
+      font-size:clamp(17px, 2vw, 22px);
+      line-height:1.45;
+      opacity:.96;
+    }
+    .nav{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:16px;
+      margin:26px 0 24px;
+    }
+    .nav button, .btn{
+      border:none;
+      cursor:pointer;
+      border-radius:22px;
+      padding:17px 18px;
+      font-size:20px;
+      font-weight:800;
+      color:white;
+      box-shadow:0 14px 28px rgba(0,0,0,.25);
+      transition:.18s ease;
+    }
+    .nav button:nth-child(1){background:linear-gradient(135deg, var(--accent), var(--accent2))}
+    .nav button:nth-child(2){background:linear-gradient(135deg, var(--accent3), var(--accent))}
+    .nav button:nth-child(3){background:linear-gradient(135deg, var(--accent4), var(--accent2))}
+    .nav button:hover, .btn:hover{transform:translateY(-2px); filter:saturate(1.08)}
+    .section{
+      display:none;
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(7px);
+    }
+    .section.active{display:block}
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:0 0 12px;
+      font-size:clamp(28px, 3vw, 42px);
+      color:#24124f;
+    }
+    .badge{
+      width:48px;
+      height:48px;
+      border-radius:18px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:900;
+      font-size:24px;
+      background:linear-gradient(135deg, #f472b6, #7c3aed);
+    }
+    .instruction{
+      font-size:20px;
+      line-height:1.5;
+      color:var(--muted);
+      background:#f5f3ff;
+      border-left:7px solid var(--accent);
+      border-radius:18px;
+      padding:16px 18px;
+      margin:12px 0 24px;
+    }
+    .counter{
+      display:inline-block;
+      padding:9px 14px;
+      border-radius:999px;
+      background:#e0f2fe;
+      color:#075985;
+      font-size:16px;
+      font-weight:800;
+      margin-bottom:14px;
+    }
+    .task-card{
+      min-height:300px;
+      background:white;
+      border-radius:28px;
+      padding:30px;
+      border:1px solid #e6e6ff;
+      box-shadow:0 14px 30px rgba(31,35,64,.10);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      position:relative;
+    }
+    .card-label{
+      position:absolute;
+      top:18px;
+      right:18px;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:14px;
+      font-weight:800;
+      color:white;
+      background:linear-gradient(135deg, var(--accent2), var(--accent));
+      letter-spacing:.3px;
+    }
+    .task-number{
+      width:56px;
+      height:56px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      font-weight:900;
+      color:#fff;
+      background:linear-gradient(135deg, #7c3aed, #06b6d4);
+      margin-bottom:18px;
+      box-shadow:0 10px 20px rgba(124,58,237,.22);
+    }
+    .task-text{
+      font-size:clamp(24px, 2.7vw, 33px);
+      line-height:1.45;
+      font-weight:700;
+      color:#1f2340;
+      margin:0;
+    }
+    .task-text.small{
+      font-size:clamp(21px, 2.3vw, 29px);
+      font-weight:700;
+    }
+    mark{
+      background:linear-gradient(transparent 55%, #fde68a 55%);
+      padding:0 4px;
+      border-radius:6px;
+      color:inherit;
+    }
+    .answer-box{
+      margin-top:20px;
+      background:linear-gradient(135deg, #ecfeff, #f5f3ff);
+      border:2px dashed #8b5cf6;
+      border-radius:24px;
+      padding:20px 22px;
+      display:none;
+      box-shadow:0 10px 24px rgba(31,35,64,.08);
+    }
+    .answer-box.visible{display:block}
+    .answer-box h3{
+      margin:0 0 10px;
+      font-size:24px;
+      color:#312e81;
+    }
+    .answer-box p{
+      margin:0;
+      font-size:20px;
+      line-height:1.5;
+      color:#27304f;
+    }
+    .controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:center;
+      margin-top:22px;
+    }
+    .btn{
+      background:linear-gradient(135deg, #312e81, #0891b2);
+      padding:14px 18px;
+      font-size:18px;
+      border-radius:18px;
+    }
+    .btn.secondary{
+      background:linear-gradient(135deg, #f472b6, #7c3aed);
+    }
+    .btn.tertiary{
+      background:linear-gradient(135deg, #10b981, #06b6d4);
+    }
+    .btn.answer{
+      background:linear-gradient(135deg, #f59e0b, #f472b6);
+    }
+    .tips{
+      margin-top:24px;
+      background:#eef9ff;
+      border:1px solid #cfefff;
+      border-radius:22px;
+      padding:18px 20px;
+    }
+    .tips h3{
+      margin:0 0 10px;
+      font-size:22px;
+      color:#0f3c67;
+    }
+    .tips ul{
+      margin:0;
+      padding-left:22px;
+    }
+    .tips li{
+      font-size:18px;
+      line-height:1.45;
+      margin:7px 0;
+    }
+    footer{
+      text-align:center;
+      color:white;
+      opacity:.85;
+      padding:26px 0 0;
+      font-size:15px;
+    }
+    @media(max-width:820px){
+      .nav{grid-template-columns:1fr}
+      .section{padding:20px}
+      .task-card{padding:24px; min-height:320px}
+      .task-text{font-size:24px}
+      .task-text.small{font-size:22px}
+      .instruction{font-size:18px}
+    }
+    @media print{
+      body{background:white}
+      .nav, .controls, footer{display:none}
+      .section{display:block; box-shadow:none; border:1px solid #ddd; margin-bottom:18px}
+      header{color:#111}
+      .answer-box{display:block}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Education: Speaking Cards</h1>
+      <p class="subtitle">Choose any stage. Each task appears on a separate card. Open the possible answer only after speaking.</p>
+    </header>
+
+    <div class="nav">
+      <button onclick="showStage('agreeSection')">1. Agree or Disagree</button>
+      <button onclick="showStage('solutionSection')">2. Find a Solution</button>
+      <button onclick="showStage('questionSection')">3. Discussion Questions</button>
+    </div>
+
+    <section id="agreeSection" class="section active">
+      <h2 class="section-title"><span class="badge">1</span>Agree or Disagree</h2>
+      <div class="instruction">
+        Read the statement. Say whether you agree or disagree, give at least two reasons, and add an example.
+      </div>
+      <div class="counter" id="agreeCounter"></div>
+      <div class="task-card">
+        <div class="card-label">Speaking Card</div>
+        <div class="task-number" id="agreeNumber"></div>
+        <p class="task-text" id="agreeText"></p>
+      </div>
+      <div class="answer-box" id="agreeAnswerBox">
+        <h3>Possible answer</h3>
+        <p id="agreeAnswer"></p>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="prevCard('agree')">Previous</button>
+        <button class="btn secondary" onclick="nextCard('agree')">Next</button>
+        <button class="btn tertiary" onclick="randomCard('agree')">Random</button>
+        <button class="btn answer" onclick="toggleAnswer('agree')">Show / Hide answer</button>
+      </div>
+      <div class="tips">
+        <h3>How to answer</h3>
+        <ul>
+          <li>State your opinion clearly.</li>
+          <li>Explain why you think so.</li>
+          <li>Use examples from school, university or life.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="solutionSection" class="section">
+      <h2 class="section-title"><span class="badge">2</span>Find a Solution</h2>
+      <div class="instruction">
+        Read the situation. Describe the problem, suggest a solution, and explain possible results.
+      </div>
+      <div class="counter" id="solutionCounter"></div>
+      <div class="task-card">
+        <div class="card-label">Speaking Card</div>
+        <div class="task-number" id="solutionNumber"></div>
+        <p class="task-text small" id="solutionText"></p>
+      </div>
+      <div class="answer-box" id="solutionAnswerBox">
+        <h3>Possible solution</h3>
+        <p id="solutionAnswer"></p>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="prevCard('solution')">Previous</button>
+        <button class="btn secondary" onclick="nextCard('solution')">Next</button>
+        <button class="btn tertiary" onclick="randomCard('solution')">Random</button>
+        <button class="btn answer" onclick="toggleAnswer('solution')">Show / Hide solution</button>
+      </div>
+      <div class="tips">
+        <h3>How to answer</h3>
+        <ul>
+          <li>Identify the main difficulty.</li>
+          <li>Suggest a realistic plan.</li>
+          <li>Say what could happen if people follow your advice.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="questionSection" class="section">
+      <h2 class="section-title"><span class="badge">3</span>20 Questions to Discuss</h2>
+      <div class="instruction">
+        Answer the question in detail. Then react to your partner’s answer and ask a follow-up question.
+      </div>
+      <div class="counter" id="questionCounter"></div>
+      <div class="task-card">
+        <div class="card-label">Speaking Card</div>
+        <div class="task-number" id="questionNumber"></div>
+        <p class="task-text" id="questionText"></p>
+      </div>
+      <div class="answer-box" id="questionAnswerBox">
+        <h3>Possible answer</h3>
+        <p id="questionAnswer"></p>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="prevCard('question')">Previous</button>
+        <button class="btn secondary" onclick="nextCard('question')">Next</button>
+        <button class="btn tertiary" onclick="randomCard('question')">Random</button>
+        <button class="btn answer" onclick="toggleAnswer('question')">Show / Hide answer</button>
+      </div>
+      <div class="tips">
+        <h3>How to answer</h3>
+        <ul>
+          <li>Give a full answer, not just yes or no.</li>
+          <li>Compare different points of view.</li>
+          <li>Develop the conversation with your own follow-up ideas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>Education speaking practice</footer>
+  </div>
+
+  <script>
+    const content = {
+      agree: [
+        {
+          task: `Students who <mark>cram for finals</mark> and practise <mark>past papers</mark> often perform better than students who study steadily.`,
+          answer: `I partly agree. Past papers are useful because they show the exam format and typical question types. However, if students only cram for finals, they may forget everything quickly. A balanced approach is better: regular revision, then past papers closer to the exam.`
+        },
+        {
+          task: `<mark>Rote-learning</mark> is sometimes useful, but it should never replace understanding the subject <mark>inside out</mark>.`,
+          answer: `I agree. Rote-learning can help with formulas, dates or key terms, but it does not prove deep understanding. A student who knows the subject inside out can explain ideas, apply them and solve unfamiliar problems.`
+        },
+        {
+          task: `<mark>Mnemonics</mark> are not just memory tricks; they can help students <mark>get to grips with</mark> difficult concepts.`,
+          answer: `I agree. Mnemonics make complicated information easier to organise and remember. They are especially helpful at the beginning, when students are trying to get to grips with new material. Still, they should be combined with practice and explanation.`
+        },
+        {
+          task: `When students <mark>bury themselves in their books</mark> and <mark>study intensively</mark>, they may lose creativity and motivation.`,
+          answer: `I agree to some extent. Studying intensively can be productive before an important test, but constant pressure may lead to stress and burnout. Students also need discussion, projects and breaks, not just long hours alone with books.`
+        },
+        {
+          task: `<mark>League tables</mark> and exam results can <mark>perpetuate</mark> a <mark>two-tier system</mark> in education.`,
+          answer: `I agree. League tables can make popular schools even more popular, while weaker schools may lose confidence and support. This can perpetuate a two-tier system where some students get better chances simply because of where they live or how wealthy their parents are.`
+        },
+        {
+          task: `<mark>Selective schooling</mark> creates <mark>elitism</mark>, while <mark>comprehensive schooling</mark> supports <mark>equality of opportunity</mark>.`,
+          answer: `I partly agree. Comprehensive schooling can support equality of opportunity because children from different backgrounds study together. However, selective schooling may help highly academic students develop faster. The problem appears when selection creates elitism and leaves other students with fewer resources.`
+        },
+        {
+          task: `Some problems are <mark>inherent in</mark> the education system, so <mark>curriculum reform</mark> alone cannot solve them.`,
+          answer: `I agree. Curriculum reform can improve what students learn, but it cannot solve every problem. Inequality, teacher shortages, family background and funding are also important. Some difficulties are inherent in the whole system, not just in the syllabus.`
+        },
+        {
+          task: `<mark>Well-endowed schools</mark> help <mark>better-off</mark> students <mark>excel</mark>, while <mark>less well-off</mark> students face barriers that can <mark>depress opportunity</mark>.`,
+          answer: `I agree. Well-endowed schools can offer smaller classes, better facilities and more extracurricular activities. Better-off students often benefit from tutors and support at home too. This can depress opportunity for less well-off students, even if they are talented and hardworking.`
+        },
+        {
+          task: `<mark>Scholarships</mark> and <mark>bursaries</mark> are more effective than <mark>student loans</mark> for widening access to <mark>tertiary education</mark>.`,
+          answer: `I agree. Scholarships and bursaries reduce financial pressure immediately, while student loans can create long-term debt. For students from less well-off families, grants may make tertiary education feel possible rather than risky.`
+        },
+        {
+          task: `<mark>Plagiarism</mark> is easier to commit now because of online resources, but it is also easier to detect and <mark>assess</mark>.`,
+          answer: `I agree. Students can copy information very quickly from the internet, but teachers also have tools to detect plagiarism. More importantly, schools should assess not only the final product but also drafts, notes and the student’s own explanation of their work.`
+        }
+      ],
+      solution: [
+        {
+          task: `A student has written a <mark>first draft</mark> of an <mark>assignment</mark>, but the ideas are unclear, the sources are weak, and the deadline is tomorrow. The work must <mark>be submitted</mark> by midnight. What should the student do before they <mark>write up a final version</mark>?`,
+          answer: `The student should not try to rewrite everything from zero. First, they should identify the main argument, remove irrelevant parts and check whether every paragraph supports the topic. Then they should replace weak sources with more reliable ones, proofread carefully and write up a final version. If there is little time, clarity and correct referencing are more important than adding extra details.`
+        },
+        {
+          task: `A group needs to <mark>carry out research</mark> for a project, but they cannot access enough <mark>academic journals</mark>. The library suggests an <mark>inter-library loan</mark>, while another student wants to use only <mark>open educational resources</mark>. What is the best research plan?`,
+          answer: `The best plan is to combine both options. They can start with open educational resources to understand the topic and find keywords. Then they should request key academic journals through an inter-library loan. This way their research will be accessible, but still academically reliable.`
+        },
+        {
+          task: `A classmate copied several paragraphs from an online article and says it is not serious because “everyone does it”. You need to <mark>acknowledge</mark> the issue without humiliating them. How can the teacher and students deal with <mark>plagiarism</mark> fairly?`,
+          answer: `The teacher should acknowledge that the student may not fully understand academic rules, but also explain that plagiarism is serious. A fair solution is to ask the student to rewrite the work, cite sources correctly and explain the ideas in their own words. The whole class could also receive clear guidelines on referencing.`
+        },
+        {
+          task: `Several students complain that social media notifications and corridor noise <mark>drown out</mark> the teacher’s explanation. The school wants new <mark>guidelines</mark> about phones, noise and <mark>distraction from</mark> learning. What rules would be fair?`,
+          answer: `The school could introduce clear guidelines: phones should be silent and kept away during explanations, but they can be used for learning tasks when the teacher allows it. Doors should be closed during lessons if corridor noise drowns out the teacher. The aim is not to punish students, but to reduce distraction from learning.`
+        },
+        {
+          task: `A <mark>well-qualified</mark> teacher notices that a student who used to <mark>excel</mark> has become quiet and anxious. Other students say there may be <mark>bullying</mark>, but nobody wants to talk. What should the teacher, school and classmates do?`,
+          answer: `The teacher should speak to the student privately and calmly, without forcing them to share everything at once. The school should investigate carefully, protect the student and apply anti-bullying guidelines. Classmates should be encouraged to report bullying safely. A well-qualified teacher should focus on trust, safety and consistent follow-up.`
+        },
+        {
+          task: `Parents <mark>perceive</mark> that <mark>well-endowed schools</mark> give students more opportunities, while poorer schools struggle with <mark>literacy</mark>, <mark>numeracy</mark> and the <mark>3 Rs</mark>. How can the system support <mark>equality of opportunity</mark>?`,
+          answer: `The system should give extra support to schools with fewer resources. Funding could focus on literacy, numeracy, teacher training and one-to-one help for students who are falling behind. If parents perceive that only well-endowed schools can offer success, trust in the whole system becomes weaker.`
+        },
+        {
+          task: `An <mark>undergraduate</mark> student wants to continue into <mark>postgraduate</mark> study, but the <mark>tuition fee</mark> is high and their family cannot help. They are considering a <mark>student loan</mark>, a <mark>scholarship</mark>, or a <mark>bursary</mark>. What advice would you give?`,
+          answer: `The student should first look for scholarships and bursaries, because they reduce the cost without creating debt. If they still need a student loan, they should calculate future repayments and consider whether the postgraduate course will improve career opportunities. They could also ask the university about part-time study or assistant work.`
+        },
+        {
+          task: `A school is planning <mark>curriculum reform</mark>. Some teachers want a traditional <mark>syllabus</mark> based on exams, while others want more <mark>lifelong learning</mark>, <mark>continuing education</mark> and <mark>one-to-one</mark> support. What should the new curriculum include?`,
+          answer: `The new curriculum should keep clear academic standards, but it should not be only exam-based. It should include practical skills, independent research, digital literacy and opportunities for one-to-one support. A good syllabus should prepare students not only for tests, but also for lifelong learning and continuing education.`
+        }
+      ],
+      question: [
+        {
+          task: `Is it better to <mark>cram for</mark> an exam or study regularly over a long period?`,
+          answer: `Studying regularly is usually better because it helps students remember information for longer. Cramming can work in an emergency, but it often creates stress and shallow learning. The best strategy is regular study with focused revision before the exam.`
+        },
+        {
+          task: `How useful are <mark>past papers</mark> when preparing for <mark>finals</mark>?`,
+          answer: `Past papers are very useful because they show the structure of the exam and common question types. They also help students manage time. However, they should not be the only form of preparation, because students also need real understanding.`
+        },
+        {
+          task: `Can <mark>rote-learning</mark> ever be a good method, or is it always shallow learning?`,
+          answer: `Rote-learning can be useful for vocabulary, formulas or basic facts. The problem is when students memorise without understanding. It should be a support technique, not the main learning method.`
+        },
+        {
+          task: `Which <mark>mnemonics</mark> have helped you remember difficult information?`,
+          answer: `Mnemonics can help with lists, spelling, grammar rules or historical dates. For example, students can use the first letters of words to remember a sequence. They work best when they are funny, visual or personally meaningful.`
+        },
+        {
+          task: `What kind of student tends to <mark>bury themselves in their books</mark>? Is this healthy?`,
+          answer: `Usually, very ambitious or anxious students bury themselves in their books. It can help them achieve high marks, but it is not always healthy. Students need sleep, exercise and communication as well as study.`
+        },
+        {
+          task: `What helps you <mark>study intensively</mark> without burning out?`,
+          answer: `Clear goals, short breaks and a realistic schedule help a lot. It is also important to change activities: reading, writing, speaking and testing yourself. Studying intensively should not mean studying without rest.`
+        },
+        {
+          task: `How can a teacher check whether students know the subject <mark>inside out</mark>?`,
+          answer: `A teacher can ask students to explain ideas in their own words, apply knowledge to new situations and compare different opinions. If a student only memorised the answer, they may struggle with follow-up questions.`
+        },
+        {
+          task: `Should schools <mark>assess</mark> only knowledge, or also creativity, teamwork and effort?`,
+          answer: `Schools should assess knowledge, but not only knowledge. Creativity, teamwork and effort matter because they show how students use what they know. A balanced assessment system is fairer and more realistic.`
+        },
+        {
+          task: `Why is it important to <mark>acknowledge</mark> other people’s ideas in academic work?`,
+          answer: `It is important because academic work should be honest and transparent. When students acknowledge other people’s ideas, they show respect and avoid plagiarism. It also makes their own argument stronger.`
+        },
+        {
+          task: `What makes a source reliable: <mark>academic journals</mark>, textbooks, or <mark>open educational resources</mark>?`,
+          answer: `Academic journals are often reliable because they are reviewed by experts, but they can be difficult to read. Textbooks are useful for clear explanations. Open educational resources can also be good, but students need to check the author, date and purpose.`
+        },
+        {
+          task: `Would you use an <mark>inter-library loan</mark> for research, or would you prefer online sources?`,
+          answer: `I would start with online sources because they are quick and convenient. However, if I needed a specific book or article, I would use an inter-library loan. Serious research often requires more than simple internet searches.`
+        },
+        {
+          task: `What kinds of behaviour count as <mark>plagiarism</mark>?`,
+          answer: `Copying text without citation is plagiarism, but it is not the only form. Using someone’s ideas without acknowledgement, submitting another person’s work, or paraphrasing too closely can also be plagiarism.`
+        },
+        {
+          task: `Do <mark>league tables</mark> help parents choose schools, or do they distort education?`,
+          answer: `They can help parents compare schools quickly, but they can also distort education. Schools may focus too much on exam results and ignore creativity, wellbeing or progress. League tables are useful only if people understand their limits.`
+        },
+        {
+          task: `Is <mark>elitism</mark> unavoidable in education, or can schools reduce it?`,
+          answer: `Elitism is not completely unavoidable. Schools can reduce it by giving more support to disadvantaged students and valuing different kinds of achievement. However, social inequality outside school still affects education.`
+        },
+        {
+          task: `What are the strongest arguments for and against <mark>selective schooling</mark>?`,
+          answer: `The strongest argument for selective schooling is that academically strong students can be challenged more. The strongest argument against it is that selection may benefit children from better-off families and increase inequality.`
+        },
+        {
+          task: `What are the strongest arguments for and against <mark>comprehensive schooling</mark>?`,
+          answer: `The strongest argument for comprehensive schooling is equality of opportunity. Students from different backgrounds learn together. The argument against it is that it can be difficult to meet every student’s needs in one system without enough resources.`
+        },
+        {
+          task: `Why do some people believe a <mark>two-tier system</mark> is <mark>inherent in</mark> modern education?`,
+          answer: `Some people believe this because wealthy families can often buy better opportunities: private tutoring, good schools, technology and extracurricular activities. Even when education is officially open to everyone, hidden advantages can create a two-tier system.`
+        },
+        {
+          task: `What policies could stop schools from <mark>perpetuating</mark> inequality between <mark>better-off</mark> and <mark>less well-off</mark> families?`,
+          answer: `Governments could fund disadvantaged schools better, provide free tutoring, support school meals, improve teacher training and offer bursaries. Schools also need fair admissions and strong support for students who fall behind.`
+        },
+        {
+          task: `How important are <mark>literacy</mark>, <mark>numeracy</mark> and the <mark>3 Rs</mark> compared with digital skills?`,
+          answer: `Literacy, numeracy and the 3 Rs are still essential because they are the basis for most learning. Digital skills are also important, but they cannot replace reading, writing and basic maths. Students need both traditional and modern skills.`
+        },
+        {
+          task: `Should universities rely on <mark>endowments</mark>, <mark>tuition fees</mark>, government funding, or a mixture of all three?`,
+          answer: `A mixture is probably the most stable solution. Government funding can support equal access, tuition fees can provide income, and endowments can fund scholarships or research. The challenge is to avoid making university too expensive for ordinary students.`
+        }
+      ]
+    };
+
+    const indices = { agree:0, solution:0, question:0 };
+
+    function render(type){
+      document.getElementById(type + 'Text').innerHTML = content[type][indices[type]].task;
+      document.getElementById(type + 'Answer').innerHTML = content[type][indices[type]].answer;
+      document.getElementById(type + 'Number').textContent = indices[type] + 1;
+      document.getElementById(type + 'Counter').textContent = `Card ${indices[type] + 1} of ${content[type].length}`;
+      document.getElementById(type + 'AnswerBox').classList.remove('visible');
+    }
+
+    function nextCard(type){
+      indices[type] = (indices[type] + 1) % content[type].length;
+      render(type);
+    }
+
+    function prevCard(type){
+      indices[type] = (indices[type] - 1 + content[type].length) % content[type].length;
+      render(type);
+    }
+
+    function randomCard(type){
+      let newIndex = Math.floor(Math.random() * content[type].length);
+      if(content[type].length > 1){
+        while(newIndex === indices[type]){
+          newIndex = Math.floor(Math.random() * content[type].length);
+        }
+      }
+      indices[type] = newIndex;
+      render(type);
+    }
+
+    function toggleAnswer(type){
+      document.getElementById(type + 'AnswerBox').classList.toggle('visible');
+    }
+
+    function showStage(sectionId){
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    render('agree');
+    render('solution');
+    render('question');
+  </script>
+</body>
+</html>
